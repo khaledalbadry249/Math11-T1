@@ -66,9 +66,9 @@ mjx-assistive-mml{display:none!important}mjx-container{font-size:120%!important;
 #md{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px}
 .mc{background:var(--h);color:var(--t);border:2px solid var(--b);border-radius:18px;padding:16px;max-width:380px;width:100%;text-align:center;display:grid;gap:10px}.mc h2{margin:0}
 .mc input{width:100%;border:2px solid var(--b);border-radius:10px;padding:8px;font-family:inherit;background:var(--c);color:var(--t)}#qr{display:flex;justify-content:center;min-height:60px}#qr>div,#qr img,#qr canvas{background:#fff;padding:8px;border-radius:10px}
-@media(max-width:480px){.ic{width:30px;height:30px;font-size:1rem}.hb{gap:4px}#logo{padding:8px 16px;font-size:.8rem}#hd{padding:6px 6px}}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
+@media(max-width:480px){.ic{width:30px;height:30px;font-size:1rem}.hb{gap:4px}#logo{padding:8px 16px;font-size:.8rem}#hd{padding:6px 6px}}.ic svg{width:60%;height:60%;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
 <canvas id="st"></canvas><canvas id="cf"></canvas>
-<div id="hd"><div class="hb"><button class="ic" id="pb" onclick="tp()" title="تصاميم">🎨</button><button class="ic" id="mb" onclick="tm()" title="الصوت">🔊</button><button class="ic" id="ub" onclick="chk(1)" title="تحديث">🔄</button><button class="ic" id="fb2" onclick="fs()" title="ملء الشاشة">⛶</button></div><button id="logo" onclick="mboom()"><span>أ/ خالد البدري</span></button><div class="hb" style="justify-content:flex-end"><button class="ic" onclick="zm(-.1)" title="تصغير">➖</button><button class="ic" onclick="zm(.1)" title="تكبير">➕</button><button class="ic" onclick="sh()" title="مشاركة">🔗</button></div></div><div id="ubn" onclick="gu()">🔔 يوجد تحديث جديد للعبة — اضغط هنا للتحديث</div><div id="tt"></div><div id="md"></div>
+<div id="hd"><div class="hb"><button class="ic" id="pb" onclick="tp()" title="تصاميم">🎨</button><button class="ic" id="mb" onclick="tm()" title="الصوت">🔊</button><button class="ic" id="ub" onclick="chk(1)" title="تحديث">🔄</button><button class="ic" id="fb2" onclick="fs()" title="ملء الشاشة">⛶</button></div><button id="logo" onclick="mboom()"><span>أ/ خالد البدري</span></button><div class="hb" style="justify-content:flex-end"><button class="ic" onclick="zm(-.1)" title="تصغير">➖</button><button class="ic" onclick="zm(.1)" title="تكبير">➕</button><button class="ic" id="ib" onclick="inst()" title="تثبيت التطبيق" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 20h14"/></svg></button><button class="ic" onclick="sh()" title="مشاركة"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1"/></svg></button></div></div><div id="ubn" onclick="gu()">🔔 يوجد تحديث جديد للعبة — اضغط هنا للتحديث</div><div id="tt"></div><div id="md"></div>
 <div id="pp"></div><div id="app"></div><div id="nv"></div>
 <script type="text/plain" id="d">
 #1-1¦الجذور والتعبيرات الجذرية
@@ -390,7 +390,7 @@ function prv(){if(S.k>0){S.k--;show()}}
 function nxt(){stopC();const l=L[S.i],n=l.q.length;if(S.k+1<n){S.k++;return show()}const s=sco(),st=s==n?3:s>=n*.7?2:s>=n*.4?1:0;if(st>(best[l.n]||0)){best[l.n]=st;try{localStorage.setItem('b11',JSON.stringify(best))}catch(e){}}if(st>1){good();boom()}nv(0);
 A.innerHTML=`<div class=card><h2 style="text-align:center">${l.n} ${l.t}</h2><div class=big>${st?'⭐'.repeat(st):'📘'}</div><p class=big style="font-size:1.5rem">نتيجتك ${s} من ${n}</p><div class=row><button class=nx onclick=go(${S.i})>🔁 إعادة</button>${S.i+1<L.length?`<button class=nx onclick=go(${S.i+1})>الموضوع التالي ◀</button>`:''}<button class=sm onclick=home()>📋 الفهرس</button><button class=sm onclick=intro()>🏡 الواجهة</button></div></div>`;scrollTo(0,0)}
 
-const VER='2026-11-14.3';
+const VER='2026-11-14.4';
 const toast=(m,t)=>{const e=$('tt');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',t||3500)};
 let Z=1;try{Z=+localStorage.getItem('z11')||1}catch(e){}A.style.zoom=Z;
 function zm(d){Z=Math.min(1.6,Math.max(.8,Math.round((Z+d)*10)/10));A.style.zoom=Z;try{localStorage.setItem('z11',Z)}catch(e){}toast('حجم العرض: '+Math.round(Z*100)+'%',1200)}
@@ -403,7 +403,7 @@ function cl(){$('md').style.display='none'}
 function lk(){return $('ui').value.trim()}
 function mq(){const e=$('qr');e.innerHTML='';const u=lk();try{localStorage.setItem('u11',u)}catch(x){}if(!u){e.textContent='الصق رابط اللعبة ليظهر الباركود';return}try{new QRCode(e,{text:u,width:190,height:190})}catch(x){e.textContent='تعذّر إنشاء الباركود (يلزم اتصال بالإنترنت)'}}
 function sh(){let u='';try{u=localStorage.getItem('u11')||''}catch(e){}if(!u&&/^http/.test(location.protocol))u=location.href.split('#')[0].split('?')[0];
-$('md').innerHTML='<div class=mc><h2>🔗 مشاركة اللعبة</h2><input id=ui dir=ltr placeholder="الصق رابط اللعبة هنا" oninput=mq()><div id=qr></div><div class=row><button class=nx onclick=cp()>📋 نسخ الرابط</button><button class=nx onclick=snd()>📤 إرسال</button><button class=nx onclick=wa()>💬 واتساب</button></div><button class=sm onclick=cl()>إغلاق</button></div>';$('ui').value=u;$('md').style.display='flex';mq()}
+$('md').innerHTML='<div class=mc><h2>مشاركة اللعبة</h2><input id=ui dir=ltr placeholder="الصق رابط اللعبة هنا" oninput=mq()><div id=qr></div><div class=row><button class=nx onclick=snd()>🔗 إرسال الرابط</button><button class=nx onclick=sq()>🖼️ إرسال الباركود</button><button class=nx onclick=cp()>📋 نسخ الرابط</button><button class=nx onclick=wa()>💬 واتساب</button></div><button class=sm onclick=cl()>إغلاق</button></div>';$('ui').value=u;$('md').style.display='flex';mq()}
 const TT='لعبة الأسئلة الموضوعية – رياضيات الحادي عشر علمي – أ/ خالد البدري';
 function cp(){const u=lk();if(!u)return toast('أدخل الرابط أولًا');try{navigator.clipboard.writeText(u).then(()=>toast('تم نسخ الرابط ✅'),()=>{$('ui').select();document.execCommand('copy');toast('تم نسخ الرابط ✅')})}catch(e){$('ui').select();document.execCommand('copy');toast('تم نسخ الرابط ✅')}}
 function snd(){const u=lk();if(!u)return toast('أدخل الرابط أولًا');if(navigator.share)navigator.share({title:TT,url:u}).catch(()=>{});else cp()}
@@ -412,5 +412,15 @@ function wa(){const u=lk();if(!u)return toast('أدخل الرابط أولًا'
 function fs(){const d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;try{if(on)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else if(e.requestFullscreen||e.webkitRequestFullscreen)(e.requestFullscreen||e.webkitRequestFullscreen).call(e);else toast('على الآيفون: من زر المشاركة اختر «إضافة إلى الشاشة الرئيسية» ليفتح كتطبيق بملء الشاشة',5000)}catch(x){toast('تعذّر تفعيل ملء الشاشة')}}
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{$('fb2').textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'🗗':'⛶'}));
 if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+function qb(){const c=$('qr').querySelector('canvas');if(!c)return null;const n=document.createElement('canvas');n.width=n.height=c.width+40;const x=n.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n.width,n.height);x.drawImage(c,20,20);return n}
+function sq(){if(!lk())return toast('أدخل الرابط أولًا');const n=qb();if(!n)return toast('الباركود غير جاهز (يلزم اتصال بالإنترنت)');n.toBlob(async b=>{const f=new File([b],'barcode-math11.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:TT,text:lk()})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='barcode-math11.png';a.click();toast('تم حفظ صورة الباركود، أرسلها من معرض الصور')}})}
+let DP=null;const stand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;$('ib').classList.add('dot')});
+addEventListener('appinstalled',()=>{DP=null;$('ib').style.display='none';toast('تم تثبيت التطبيق ✅')});
+if(!stand())$('ib').style.display='';
+async function inst(){if(DP){DP.prompt();try{await DP.userChoice}catch(e){}DP=null;$('ib').classList.remove('dot');return}
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+$('md').innerHTML='<div class=mc><h2>📲 تثبيت التطبيق</h2><p style="text-align:right;line-height:2;margin:0">'+(ios?'1) اضغط زر المشاركة ⬆️ أسفل متصفح Safari<br>2) اختر «إضافة إلى الشاشة الرئيسية»<br>3) اضغط «إضافة»':'افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>إن لم يظهر الخيار فتأكد أنك تفتح اللعبة من رابط GitHub وليس من ملف على الجهاز.')+'</p><button class=sm onclick=cl()>إغلاق</button></div>';$('md').style.display='flex'}
 intro();
 </script></body></html>
